@@ -14,7 +14,7 @@
     # A SHA rather than a tag, deliberately. cl-cc-mir (which also provides
     # cl-cc-target, folded in 2026-08-01 -- see its own flake.nix / README for
     # why) has published no tags at all, so a SHA is the only immutable target
-    # that exists for it -- the case CONFORMANCE.md names when it accepts a
+    # that exists for it -- the case CONFORMANCE.org names when it accepts a
     # SHA as equivalent to a tag. For the rest, the tags that do exist are older than
     # the default-branch commits this repository has actually been building
     # against, so pinning to them would move the build backwards rather than
@@ -118,9 +118,16 @@
 
     # Feature boundaries and orphan tests are checked by the shared forge.
     cl-nix-forge = {
-      url = "github:nerima-lisp/cl-nix-forge/950a8224940539a97c112a6b872f0ae5b6c115db";
+      url = "github:nerima-lisp/cl-nix-forge/v0.8.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.orgsite.follows = "orgsite";
+    };
+
+    # Renders docs/ into the site that `packages.docs` builds.
+    orgsite = {
+      url = "github:nerima-lisp/orgsite/v0.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # `mkLintCheck` provides `checks.paredit-lint`: a parse-balance gate over
@@ -142,6 +149,7 @@
       nixpkgs,
       cl-weave,
       cl-nix-forge,
+      orgsite,
       cl-cc-ast,
       cl-cc-type,
       cl-cc-bootstrap,
@@ -204,7 +212,7 @@
 
       # treefmt drives `nix fmt` and the `checks.<system>.formatting` gate.
       # YAML stays out because YAML formatters can rewrite GitHub Actions'
-      # `on:` key; MkDocs validates docs with a strict build.
+      # `on:` key; orgsite validates docs when it builds them.
       treefmtEval = forAllSystems (
         system:
         treefmt-nix.lib.evalModule nixpkgs.legacyPackages.${system} {
@@ -228,35 +236,16 @@
           };
           default = cl-cc-codegen-native;
 
-          # Rendered documentation site (Material for MkDocs).
-          # Build fully offline: Material for MkDocs bundles all of its assets,
-          # so no network access is required inside the Nix sandbox. --strict
-          # promotes broken links and unlisted pages to build failures.
-          #
-          # The fileset is rooted at ./docs so that mkdocs.yml's own relative
-          # paths (docs_dir: src) resolve the same way they do for a
-          # contributor running `mkdocs build --config-file docs/mkdocs.yml`
-          # by hand. --site-dir overrides the config's `site_dir: ../site`,
-          # which would otherwise try to write outside the build directory.
-          docs = pkgs.stdenvNoCC.mkDerivation {
+          # Rendered documentation site. `orgsite build` fails on a broken link,
+          # a page missing from the nav in docs/orgsite.org, or unsupported
+          # Org syntax.
+          docs = cl-nix-forge.lib.${system}.mkOrgsiteDocs {
+            root = ./docs;
+            orgsite = orgsite.packages.${system}.default;
             pname = "cl-cc-codegen-native-docs";
             inherit version;
-            src = pkgs.lib.fileset.toSource {
-              root = ./docs;
-              fileset = pkgs.lib.fileset.unions [
-                ./docs/mkdocs.yml
-                ./docs/src
-              ];
-            };
-            nativeBuildInputs = [ pkgs.python3Packages.mkdocs-material ];
-            buildPhase = ''
-              runHook preBuild
-              mkdocs build --strict --config-file mkdocs.yml --site-dir "$out"
-              runHook postBuild
-            '';
-            dontInstall = true;
             meta = {
-              description = "Rendered MkDocs (Material) documentation for cl-cc-codegen-native";
+              description = "Documentation for cl-cc-codegen-native";
               homepage = "https://github.com/nerima-lisp/cl-cc-codegen-native";
               license = pkgs.lib.licenses.mit;
             };
@@ -300,8 +289,8 @@
           feature-lint = cl-nix-forge.lib.${system}.mkFeatureLintCheck {
             src = self.outPath;
             featureDefinitions = "nix/feature-dependencies.sexp";
-            glossary = "docs/src/reference/glossary.md";
-            glossaryHeadingPrefix = "## ";
+            glossary = "docs/src/reference/glossary.org";
+            glossaryHeadingPrefix = "* ";
             exportSurface = "t/export-surface.txt";
             mode = "transition";
             legacyInternalRefs = "t/legacy-internal-refs.sexp";
@@ -325,7 +314,7 @@
             testSystems = [ "cl-cc-codegen-native/test" ];
           };
 
-          # The docs package builds with `mkdocs --strict`, so a broken link or
+          # The docs package builds with `orgsite build`, so a broken link or
           # a page missing from the nav fails the build. Without this the docs
           # are only ever built by the publish workflow, which runs after a
           # merge to main, meaning such a break surfaces as a failed deploy

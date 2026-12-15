@@ -60,7 +60,7 @@
       flake = false;
     };
     cl-prolog-kit = {
-      url = "github:nerima-lisp/cl-prolog-kit/v1.5.0";
+      url = "github:nerima-lisp/cl-prolog-kit/v1.7.0";
       flake = false;
     };
     cl-parser-kit = {
@@ -74,7 +74,7 @@
       flake = false;
     };
     cl-process-kit = {
-      url = "github:nerima-lisp/cl-process-kit/v3.4.0";
+      url = "github:nerima-lisp/cl-process-kit/v3.4.4";
       flake = false;
     };
     cl-codec-kit = {
@@ -94,7 +94,7 @@
       flake = false;
     };
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
       flake = false;
     };
     cl-host-kit = {
@@ -133,7 +133,7 @@
     # `mkLintCheck` provides `checks.paredit-lint`: a parse-balance gate over
     # every .lisp/.asd file, separate from and cheaper than compiling them.
     paredit-cli = {
-      url = "github:nerima-lisp/paredit-cli/v1.6.3";
+      url = "github:nerima-lisp/paredit-cli/v1.7.5";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

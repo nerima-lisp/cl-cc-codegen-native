@@ -1,6 +1,5 @@
 (defpackage #:cl-cc/codegen-native/targets/aarch64
   (:use #:cl #:cl-cc/bootstrap #:cl-cc/vm #:cl-cc/mir #:cl-cc/target #:cl-cc/optimize)
-  (:import-from #:cl-cc/vm #:vm-aswap-addr #:vm-aswap-newval)
   (:shadowing-import-from #:cl-cc/vm
    #:*command-line-args* #:*compile-file-pathname* #:*compile-file-truename* #:*compile-print* #:*compile-verbose* #:*default-external-format* #:*features* #:*load-pathname*
    #:*load-print* #:*load-truename* #:*load-verbose* #:*modules* #:*print-array* #:*print-base* #:*print-case* #:*print-circle*

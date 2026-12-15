@@ -40,7 +40,7 @@
       flake = false;
     };
     cl-cc-vm = {
-      url = "github:nerima-lisp/cl-cc-vm/462213fcf5e0e6cecc09992e8cb0b7ed48dbce2f";
+      url = "github:nerima-lisp/cl-cc-vm/8bada7fa991728a061fb7c6ef4ab55e3f96ed29b";
       flake = false;
     };
     # Also provides cl-cc-target (folded in 2026-08-01: the two were always
@@ -83,6 +83,22 @@
     };
     cl-json-kit = {
       url = "github:nerima-lisp/cl-json-kit/v1.2.0";
+      flake = false;
+    };
+    cl-observability-kit = {
+      url = "github:nerima-lisp/cl-observability-kit/v1.1.0";
+      flake = false;
+    };
+    cl-deflate-kit = {
+      url = "github:nerima-lisp/cl-deflate-kit/v0.5.0";
+      flake = false;
+    };
+    cl-crypto-kit = {
+      url = "github:nerima-lisp/cl-crypto-kit/v0.2.2";
+      flake = false;
+    };
+    cl-resilience-kit = {
+      url = "github:nerima-lisp/cl-resilience-kit/v2.0.0";
       flake = false;
     };
     cl-boundary-kit = {
@@ -170,6 +186,10 @@
       cl-codec-kit,
       cl-json-kit,
       cl-boundary-kit,
+      cl-observability-kit,
+      cl-deflate-kit,
+      cl-crypto-kit,
+      cl-resilience-kit,
       paredit-cli,
       treefmt-nix,
       ...
@@ -188,7 +208,7 @@
       # CL_SOURCE_REGISTRY for the test, coverage and dev environments.
       # cl-cc-mir's own source tree also provides cl-cc-target (folded in
       # 2026-08-01), so one ${cl-cc-mir}//: entry resolves both systems.
-      sourceRegistry = "${cl-weave}//:${cl-cc-ast}//:${cl-cc-type}//:${cl-cc-bootstrap}//:${cl-cc-runtime}//:${cl-cc-vm}//:${cl-cc-mir}//:${cl-cc-binary}//:${cl-cc-optimize}//:${cl-prolog-kit}//:${cl-parser-kit}//:${cl-log-kit}//:${cl-date-kit}//:${cl-concurrent-kit}//:${cl-host-kit}//:${cl-regex-kit}//:${cl-tty-kit}//:${cl-process-kit}//:${cl-codec-kit}//:${cl-json-kit}//:${cl-boundary-kit}//:${self}//";
+      sourceRegistry = "${cl-weave}//:${cl-cc-ast}//:${cl-cc-type}//:${cl-cc-bootstrap}//:${cl-cc-runtime}//:${cl-cc-vm}//:${cl-cc-mir}//:${cl-cc-binary}//:${cl-cc-optimize}//:${cl-prolog-kit}//:${cl-parser-kit}//:${cl-log-kit}//:${cl-date-kit}//:${cl-concurrent-kit}//:${cl-host-kit}//:${cl-regex-kit}//:${cl-tty-kit}//:${cl-process-kit}//:${cl-codec-kit}//:${cl-json-kit}//:${cl-boundary-kit}//:${cl-observability-kit}//:${cl-deflate-kit}//:${cl-crypto-kit}//:${cl-resilience-kit}//:${self}//";
 
       # Single source of truth for the package version: the `:version` form in
       # cl-cc-codegen-native.asd. A release only ever edits the .asd file and every Nix

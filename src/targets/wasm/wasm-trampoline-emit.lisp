@@ -418,7 +418,7 @@ tree emission on NIL."
                                            (format nil "(array.get $bytes_array_t ~A ~A)" chars idx)))))
         t))
      (vm-vector
-      (let ((elems (loop for reg in (vm-element-regs inst)
+      (let ((elems (loop for reg in (cl-cc/vm/data::vm-element-regs inst)
                          collect (reg-local-ref reg-map reg))))
        (format stream "~%      ~A"
                (reg-local-set reg-map (vm-dst inst)

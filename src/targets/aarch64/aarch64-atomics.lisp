@@ -29,8 +29,8 @@
 
 (defun emit-a64-atomic-swap (inst stream)
   "Lower VM atomic swap to an LDXR/STXR retry loop."
-  (let ((addr (a64-reg (vm-aswap-addr inst)))
-        (newval (a64-reg (vm-aswap-newval inst)))
+  (let ((addr (a64-reg (cl-cc/vm/execution::vm-aswap-addr inst)))
+        (newval (a64-reg (cl-cc/vm/execution::vm-aswap-newval inst)))
         (dst (a64-reg (vm-dst inst)))
         (order (vm-atomic-memory-order* inst)))
     (emit-a64-dmb-for-order order stream)

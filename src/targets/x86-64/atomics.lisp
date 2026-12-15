@@ -68,8 +68,8 @@
 
 (defun emit-x86-64-atomic-swap (inst stream)
   "Lower VM atomic swap to locked XCHG."
-  (let ((addr (vm-reg-to-x86 (vm-aswap-addr inst)))
-        (newval (vm-reg-to-x86 (vm-aswap-newval inst)))
+  (let ((addr (vm-reg-to-x86 (cl-cc/vm/execution::vm-aswap-addr inst)))
+        (newval (vm-reg-to-x86 (cl-cc/vm/execution::vm-aswap-newval inst)))
         (dst (vm-reg-to-x86 (vm-dst inst)))
         (order (vm-atomic-memory-order* inst)))
     (emit-x86-64-fence-for-order order stream :position :before)

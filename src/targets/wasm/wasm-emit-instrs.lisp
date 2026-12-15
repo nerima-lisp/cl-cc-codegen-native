@@ -344,7 +344,7 @@ instead of lowering tail calls to ordinary calls."
 (defmethod emit-instruction ((target wasm-target) (inst vm-vector) stream)
   "Emit variadic CL VECTOR as a generic eqref array.new_fixed."
   (let* ((reg-map (wasm-target-reg-map target))
-         (elems (loop for reg in (vm-element-regs inst)
+         (elems (loop for reg in (cl-cc/vm/data::vm-element-regs inst)
                       collect (reg-local-ref reg-map reg))))
     (format stream "~%    ~A"
             (reg-local-set reg-map (vm-dst inst)

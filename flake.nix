@@ -74,7 +74,7 @@
       flake = false;
     };
     cl-process-kit = {
-      url = "github:nerima-lisp/cl-process-kit/v3.4.4";
+      url = "github:nerima-lisp/cl-process-kit/v3.4.0";
       flake = false;
     };
     cl-codec-kit = {
@@ -110,7 +110,7 @@
       flake = false;
     };
     cl-concurrent-kit = {
-      url = "github:nerima-lisp/cl-concurrent-kit/v0.8.0";
+      url = "github:nerima-lisp/cl-concurrent-kit/v0.6.1";
       flake = false;
     };
     cl-host-kit = {
@@ -122,13 +122,13 @@
       flake = false;
     };
     cl-tty-kit = {
-      url = "github:nerima-lisp/cl-tty-kit/v1.10.0";
+      url = "github:nerima-lisp/cl-tty-kit/v1.6.1";
       flake = false;
     };
     # Pin a release because a bare GitHub reference follows the default branch.
     # As a flake input, cl-weave is available to ASDF through CL_SOURCE_REGISTRY.
     cl-weave = {
-      url = "github:nerima-lisp/cl-weave/v1.7.0";
+      url = "github:nerima-lisp/cl-weave/v1.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
